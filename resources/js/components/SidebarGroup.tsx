@@ -67,7 +67,7 @@ export default function SidebarGroup({
     }
 
     return (
-        <nav className="flex flex-1 flex-col gap-6 overflow-y-auto px-3 py-4">
+        <nav className="flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto px-3 py-4">
             {groups.map((group, gi) => (
                 <div key={gi} className="flex flex-col gap-1">
                     {group.title && !collapsed && (

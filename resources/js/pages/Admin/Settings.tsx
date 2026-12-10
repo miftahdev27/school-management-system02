@@ -32,9 +32,24 @@ export interface MandatorySchool {
     headmaster_name_bn?: string | null;
     headmaster_speech?: string | null;
     headmaster_photo_url?: string | null;
+    chairman_name_en?: string | null;
+    chairman_name_bn?: string | null;
+    chairman_speech?: string | null;
+    chairman_photo_url?: string | null;
+    governing_body?: {
+        name_en: string;
+        name_bn?: string | null;
+        designation: string;
+        qualification?: string | null;
+        phone?: string | null;
+    }[];
     hero_tagline?: string | null;
     about_en?: string | null;
     about_bn?: string | null;
+    vision_en?: string | null;
+    vision_bn?: string | null;
+    mission_en?: string | null;
+    mission_bn?: string | null;
     office_hours?: string | null;
     contact_intro?: string | null;
     footer_tagline?: string | null;
@@ -103,9 +118,17 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
         headmaster_name_en: school?.headmaster_name_en ?? '',
         headmaster_name_bn: school?.headmaster_name_bn ?? '',
         headmaster_speech: school?.headmaster_speech ?? '',
+        chairman_name_en: school?.chairman_name_en ?? '',
+        chairman_name_bn: school?.chairman_name_bn ?? '',
+        chairman_speech: school?.chairman_speech ?? '',
+        governing_body: school?.governing_body ?? [],
         hero_tagline: school?.hero_tagline ?? '',
         about_en: school?.about_en ?? '',
         about_bn: school?.about_bn ?? '',
+        vision_en: school?.vision_en ?? '',
+        vision_bn: school?.vision_bn ?? '',
+        mission_en: school?.mission_en ?? '',
+        mission_bn: school?.mission_bn ?? '',
         office_hours: school?.office_hours ?? '',
         contact_intro: school?.contact_intro ?? '',
         footer_tagline: school?.footer_tagline ?? '',
@@ -116,12 +139,15 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
         school_facilities: school?.school_facilities ?? '',
         remove_logo: false,
         remove_headmaster_photo: false,
+        remove_chairman_photo: false,
     });
 
     const [logoFile, setLogoFile] = useState<File | null>(null);
     const [logoPreview, setLogoPreview] = useState<string | null>(null);
     const [headmasterPhotoFile, setHeadmasterPhotoFile] = useState<File | null>(null);
     const [headmasterPhotoPreview, setHeadmasterPhotoPreview] = useState<string | null>(null);
+    const [chairmanPhotoFile, setChairmanPhotoFile] = useState<File | null>(null);
+    const [chairmanPhotoPreview, setChairmanPhotoPreview] = useState<string | null>(null);
     const [isSaving, setIsSaving] = useState(false);
     const [errors, setErrors] = useState<Record<string, string>>({});
 
@@ -188,6 +214,17 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
         }
     }
 
+    function handleChairmanPhotoChange(e: React.ChangeEvent<HTMLInputElement>) {
+        const file = e.target.files?.[0] ?? null;
+        setChairmanPhotoFile(file);
+        if (file) {
+            setChairmanPhotoPreview(URL.createObjectURL(file));
+            setInstForm((prev) => ({ ...prev, remove_chairman_photo: false }));
+        } else {
+            setChairmanPhotoPreview(null);
+        }
+    }
+
     function submitInstitution(e: React.FormEvent) {
         e.preventDefault();
         setIsSaving(true);
@@ -199,6 +236,7 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                 established_year: instForm.established_year || null,
                 logo: logoFile,
                 headmaster_photo: headmasterPhotoFile,
+                chairman_photo: chairmanPhotoFile,
             },
             {
                 forceFormData: true,
@@ -212,11 +250,14 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                     setLogoPreview(null);
                     setHeadmasterPhotoFile(null);
                     setHeadmasterPhotoPreview(null);
+                    setChairmanPhotoFile(null);
+                    setChairmanPhotoPreview(null);
                     setIsSaving(false);
                     setInstForm((prev) => ({
                         ...prev,
                         remove_logo: false,
                         remove_headmaster_photo: false,
+                        remove_chairman_photo: false,
                     }));
                 },
             },
@@ -518,6 +559,217 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                             </div>
                         </section>
 
+                        {/* Chairman & Governing Body */}
+                        <section className={sectionClass}>
+                            <h2 className={sectionTitleClass}>Chairman &amp; Governing Body</h2>
+                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                Chairman&apos;s message and dynamic Governing Body members displayed on the public school website.
+                            </p>
+
+                            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label htmlFor="chairman_name_en" className={labelClass}>
+                                        Chairman Name (English)
+                                    </label>
+                                    <input
+                                        id="chairman_name_en"
+                                        type="text"
+                                        value={instForm.chairman_name_en}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, chairman_name_en: e.target.value }))}
+                                        placeholder="e.g. Prof. Dr. M. Rahman"
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="chairman_name_bn" className={labelClass}>
+                                        Chairman Name (Bangla)
+                                    </label>
+                                    <input
+                                        id="chairman_name_bn"
+                                        type="text"
+                                        value={instForm.chairman_name_bn}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, chairman_name_bn: e.target.value }))}
+                                        placeholder="e.g. প্রফেসর ড. এম. রহমান"
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label className={labelClass}>Chairman Photo</label>
+                                    <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-center">
+                                        <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
+                                            {chairmanPhotoPreview ? (
+                                                <img
+                                                    src={chairmanPhotoPreview}
+                                                    alt="New chairman photo preview"
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            ) : school?.chairman_photo_url && !instForm.remove_chairman_photo ? (
+                                                <img
+                                                    key={school.chairman_photo_url}
+                                                    src={school.chairman_photo_url}
+                                                    alt="Current chairman photo"
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            ) : (
+                                                <AppIcon name="user" className="h-8 w-8 text-slate-300 dark:text-slate-600" />
+                                            )}
+                                        </div>
+                                        <div className="flex-1 space-y-2">
+                                            <input
+                                                type="file"
+                                                accept="image/png,image/jpeg,image/webp"
+                                                onChange={handleChairmanPhotoChange}
+                                                className="block w-full text-xs text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-accent-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-700 hover:file:bg-accent-100 dark:file:bg-slate-800 dark:file:text-slate-200"
+                                            />
+                                            {school?.chairman_photo_url && (
+                                                <label className="flex items-center gap-2 text-xs font-medium text-rose-600 dark:text-rose-400">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={instForm.remove_chairman_photo}
+                                                        onChange={(e) => {
+                                                            setInstForm((prev) => ({ ...prev, remove_chairman_photo: e.target.checked }));
+                                                            if (e.target.checked) {
+                                                                setChairmanPhotoPreview(null);
+                                                                setChairmanPhotoFile(null);
+                                                            }
+                                                        }}
+                                                        className="h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 dark:border-slate-700"
+                                                    />
+                                                    Remove chairman photo
+                                                </label>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label htmlFor="chairman_speech" className={labelClass}>
+                                        Chairman&apos;s Message
+                                    </label>
+                                    <textarea
+                                        id="chairman_speech"
+                                        rows={3}
+                                        value={instForm.chairman_speech}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, chairman_speech: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2 border-t border-slate-200 pt-5 dark:border-slate-800">
+                                    <div className="flex items-center justify-between gap-3">
+                                        <div>
+                                            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                                                Governing Body Members
+                                            </h3>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                                Add or update members of the school managing committee.
+                                            </p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                setInstForm((prev) => ({
+                                                    ...prev,
+                                                    governing_body: [
+                                                        ...prev.governing_body,
+                                                        { name_en: '', name_bn: '', designation: '', qualification: '', phone: '' },
+                                                    ],
+                                                }))
+                                            }
+                                            className="inline-flex items-center gap-1.5 rounded-md bg-accent-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-700"
+                                        >
+                                            <AppIcon name="plus" className="h-3.5 w-3.5" />
+                                            Add Member
+                                        </button>
+                                    </div>
+
+                                    {instForm.governing_body.length > 0 && (
+                                        <div className="mt-4 space-y-3">
+                                            {instForm.governing_body.map((member, idx) => (
+                                                <div
+                                                    key={idx}
+                                                    className="grid gap-3 rounded-lg border border-slate-200 bg-slate-50/70 p-3 sm:grid-cols-5 dark:border-slate-700 dark:bg-slate-950/40"
+                                                >
+                                                    <input
+                                                        type="text"
+                                                        required
+                                                        placeholder="Name (English)*"
+                                                        value={member.name_en}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], name_en: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Name (Bangla)"
+                                                        value={member.name_bn ?? ''}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], name_bn: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        required
+                                                        placeholder="Designation*"
+                                                        value={member.designation}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], designation: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Qualification / Role"
+                                                        value={member.qualification ?? ''}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], qualification: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <div className="flex items-center gap-2">
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Phone"
+                                                            value={member.phone ?? ''}
+                                                            onChange={(e) => {
+                                                                const next = [...instForm.governing_body];
+                                                                next[idx] = { ...next[idx], phone: e.target.value };
+                                                                setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                            }}
+                                                            className={inputClass}
+                                                        />
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                const next = instForm.governing_body.filter((_, i) => i !== idx);
+                                                                setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                            }}
+                                                            aria-label="Remove member"
+                                                            className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-900 dark:text-rose-400"
+                                                        >
+                                                            <AppIcon name="trash" className="h-4 w-4" />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </section>
+
                         {/* Administrative Contact & Location */}
                         <section className={sectionClass}>
                             <h2 className={sectionTitleClass}>{t('site.contact_office', {}, 'Administrative Contact & Campus')}</h2>
@@ -588,6 +840,217 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                             </div>
                         </section>
 
+                        {/* Chairman & Governing Body */}
+                        <section className={sectionClass}>
+                            <h2 className={sectionTitleClass}>Chairman &amp; Governing Body</h2>
+                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                Chairman&apos;s message and dynamic Governing Body members displayed on the public school website.
+                            </p>
+
+                            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label htmlFor="chairman_name_en" className={labelClass}>
+                                        Chairman Name (English)
+                                    </label>
+                                    <input
+                                        id="chairman_name_en"
+                                        type="text"
+                                        value={instForm.chairman_name_en}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, chairman_name_en: e.target.value }))}
+                                        placeholder="e.g. Prof. Dr. M. Rahman"
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="chairman_name_bn" className={labelClass}>
+                                        Chairman Name (Bangla)
+                                    </label>
+                                    <input
+                                        id="chairman_name_bn"
+                                        type="text"
+                                        value={instForm.chairman_name_bn}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, chairman_name_bn: e.target.value }))}
+                                        placeholder="e.g. প্রফেসর ড. এম. রহমান"
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label className={labelClass}>Chairman Photo</label>
+                                    <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-center">
+                                        <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
+                                            {chairmanPhotoPreview ? (
+                                                <img
+                                                    src={chairmanPhotoPreview}
+                                                    alt="New chairman photo preview"
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            ) : school?.chairman_photo_url && !instForm.remove_chairman_photo ? (
+                                                <img
+                                                    key={school.chairman_photo_url}
+                                                    src={school.chairman_photo_url}
+                                                    alt="Current chairman photo"
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            ) : (
+                                                <AppIcon name="user" className="h-8 w-8 text-slate-300 dark:text-slate-600" />
+                                            )}
+                                        </div>
+                                        <div className="flex-1 space-y-2">
+                                            <input
+                                                type="file"
+                                                accept="image/png,image/jpeg,image/webp"
+                                                onChange={handleChairmanPhotoChange}
+                                                className="block w-full text-xs text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-accent-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-700 hover:file:bg-accent-100 dark:file:bg-slate-800 dark:file:text-slate-200"
+                                            />
+                                            {school?.chairman_photo_url && (
+                                                <label className="flex items-center gap-2 text-xs font-medium text-rose-600 dark:text-rose-400">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={instForm.remove_chairman_photo}
+                                                        onChange={(e) => {
+                                                            setInstForm((prev) => ({ ...prev, remove_chairman_photo: e.target.checked }));
+                                                            if (e.target.checked) {
+                                                                setChairmanPhotoPreview(null);
+                                                                setChairmanPhotoFile(null);
+                                                            }
+                                                        }}
+                                                        className="h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 dark:border-slate-700"
+                                                    />
+                                                    Remove chairman photo
+                                                </label>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label htmlFor="chairman_speech" className={labelClass}>
+                                        Chairman&apos;s Message
+                                    </label>
+                                    <textarea
+                                        id="chairman_speech"
+                                        rows={3}
+                                        value={instForm.chairman_speech}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, chairman_speech: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2 border-t border-slate-200 pt-5 dark:border-slate-800">
+                                    <div className="flex items-center justify-between gap-3">
+                                        <div>
+                                            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                                                Governing Body Members
+                                            </h3>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                                Add or update members of the school managing committee.
+                                            </p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                setInstForm((prev) => ({
+                                                    ...prev,
+                                                    governing_body: [
+                                                        ...prev.governing_body,
+                                                        { name_en: '', name_bn: '', designation: '', qualification: '', phone: '' },
+                                                    ],
+                                                }))
+                                            }
+                                            className="inline-flex items-center gap-1.5 rounded-md bg-accent-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-700"
+                                        >
+                                            <AppIcon name="plus" className="h-3.5 w-3.5" />
+                                            Add Member
+                                        </button>
+                                    </div>
+
+                                    {instForm.governing_body.length > 0 && (
+                                        <div className="mt-4 space-y-3">
+                                            {instForm.governing_body.map((member, idx) => (
+                                                <div
+                                                    key={idx}
+                                                    className="grid gap-3 rounded-lg border border-slate-200 bg-slate-50/70 p-3 sm:grid-cols-5 dark:border-slate-700 dark:bg-slate-950/40"
+                                                >
+                                                    <input
+                                                        type="text"
+                                                        required
+                                                        placeholder="Name (English)*"
+                                                        value={member.name_en}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], name_en: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Name (Bangla)"
+                                                        value={member.name_bn ?? ''}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], name_bn: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        required
+                                                        placeholder="Designation*"
+                                                        value={member.designation}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], designation: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Qualification / Role"
+                                                        value={member.qualification ?? ''}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], qualification: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <div className="flex items-center gap-2">
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Phone"
+                                                            value={member.phone ?? ''}
+                                                            onChange={(e) => {
+                                                                const next = [...instForm.governing_body];
+                                                                next[idx] = { ...next[idx], phone: e.target.value };
+                                                                setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                            }}
+                                                            className={inputClass}
+                                                        />
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                const next = instForm.governing_body.filter((_, i) => i !== idx);
+                                                                setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                            }}
+                                                            aria-label="Remove member"
+                                                            className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-900 dark:text-rose-400"
+                                                        >
+                                                            <AppIcon name="trash" className="h-4 w-4" />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </section>
+
                         {/* Public Website Content */}
                         <section className={sectionClass}>
                             <h2 className={sectionTitleClass}>{t('settings.website_content_section', {}, 'Public Website Content')}</h2>
@@ -632,6 +1095,58 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                                         rows={4}
                                         value={instForm.about_bn}
                                         onChange={(e) => setInstForm((prev) => ({ ...prev, about_bn: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="vision_en" className={labelClass}>
+                                        School Vision (English)
+                                    </label>
+                                    <textarea
+                                        id="vision_en"
+                                        rows={3}
+                                        value={instForm.vision_en}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, vision_en: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="vision_bn" className={labelClass}>
+                                        School Vision (Bangla)
+                                    </label>
+                                    <textarea
+                                        id="vision_bn"
+                                        rows={3}
+                                        value={instForm.vision_bn}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, vision_bn: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="mission_en" className={labelClass}>
+                                        School Mission (English)
+                                    </label>
+                                    <textarea
+                                        id="mission_en"
+                                        rows={3}
+                                        value={instForm.mission_en}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, mission_en: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="mission_bn" className={labelClass}>
+                                        School Mission (Bangla)
+                                    </label>
+                                    <textarea
+                                        id="mission_bn"
+                                        rows={3}
+                                        value={instForm.mission_bn}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, mission_bn: e.target.value }))}
                                         className={inputClass}
                                     />
                                 </div>
@@ -755,6 +1270,217 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                             </div>
                         </section>
 
+                        {/* Chairman & Governing Body */}
+                        <section className={sectionClass}>
+                            <h2 className={sectionTitleClass}>Chairman &amp; Governing Body</h2>
+                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                Chairman&apos;s message and dynamic Governing Body members displayed on the public school website.
+                            </p>
+
+                            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label htmlFor="chairman_name_en" className={labelClass}>
+                                        Chairman Name (English)
+                                    </label>
+                                    <input
+                                        id="chairman_name_en"
+                                        type="text"
+                                        value={instForm.chairman_name_en}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, chairman_name_en: e.target.value }))}
+                                        placeholder="e.g. Prof. Dr. M. Rahman"
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="chairman_name_bn" className={labelClass}>
+                                        Chairman Name (Bangla)
+                                    </label>
+                                    <input
+                                        id="chairman_name_bn"
+                                        type="text"
+                                        value={instForm.chairman_name_bn}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, chairman_name_bn: e.target.value }))}
+                                        placeholder="e.g. প্রফেসর ড. এম. রহমান"
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label className={labelClass}>Chairman Photo</label>
+                                    <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-center">
+                                        <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
+                                            {chairmanPhotoPreview ? (
+                                                <img
+                                                    src={chairmanPhotoPreview}
+                                                    alt="New chairman photo preview"
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            ) : school?.chairman_photo_url && !instForm.remove_chairman_photo ? (
+                                                <img
+                                                    key={school.chairman_photo_url}
+                                                    src={school.chairman_photo_url}
+                                                    alt="Current chairman photo"
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            ) : (
+                                                <AppIcon name="user" className="h-8 w-8 text-slate-300 dark:text-slate-600" />
+                                            )}
+                                        </div>
+                                        <div className="flex-1 space-y-2">
+                                            <input
+                                                type="file"
+                                                accept="image/png,image/jpeg,image/webp"
+                                                onChange={handleChairmanPhotoChange}
+                                                className="block w-full text-xs text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-accent-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-700 hover:file:bg-accent-100 dark:file:bg-slate-800 dark:file:text-slate-200"
+                                            />
+                                            {school?.chairman_photo_url && (
+                                                <label className="flex items-center gap-2 text-xs font-medium text-rose-600 dark:text-rose-400">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={instForm.remove_chairman_photo}
+                                                        onChange={(e) => {
+                                                            setInstForm((prev) => ({ ...prev, remove_chairman_photo: e.target.checked }));
+                                                            if (e.target.checked) {
+                                                                setChairmanPhotoPreview(null);
+                                                                setChairmanPhotoFile(null);
+                                                            }
+                                                        }}
+                                                        className="h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 dark:border-slate-700"
+                                                    />
+                                                    Remove chairman photo
+                                                </label>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label htmlFor="chairman_speech" className={labelClass}>
+                                        Chairman&apos;s Message
+                                    </label>
+                                    <textarea
+                                        id="chairman_speech"
+                                        rows={3}
+                                        value={instForm.chairman_speech}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, chairman_speech: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2 border-t border-slate-200 pt-5 dark:border-slate-800">
+                                    <div className="flex items-center justify-between gap-3">
+                                        <div>
+                                            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                                                Governing Body Members
+                                            </h3>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                                Add or update members of the school managing committee.
+                                            </p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                setInstForm((prev) => ({
+                                                    ...prev,
+                                                    governing_body: [
+                                                        ...prev.governing_body,
+                                                        { name_en: '', name_bn: '', designation: '', qualification: '', phone: '' },
+                                                    ],
+                                                }))
+                                            }
+                                            className="inline-flex items-center gap-1.5 rounded-md bg-accent-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-700"
+                                        >
+                                            <AppIcon name="plus" className="h-3.5 w-3.5" />
+                                            Add Member
+                                        </button>
+                                    </div>
+
+                                    {instForm.governing_body.length > 0 && (
+                                        <div className="mt-4 space-y-3">
+                                            {instForm.governing_body.map((member, idx) => (
+                                                <div
+                                                    key={idx}
+                                                    className="grid gap-3 rounded-lg border border-slate-200 bg-slate-50/70 p-3 sm:grid-cols-5 dark:border-slate-700 dark:bg-slate-950/40"
+                                                >
+                                                    <input
+                                                        type="text"
+                                                        required
+                                                        placeholder="Name (English)*"
+                                                        value={member.name_en}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], name_en: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Name (Bangla)"
+                                                        value={member.name_bn ?? ''}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], name_bn: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        required
+                                                        placeholder="Designation*"
+                                                        value={member.designation}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], designation: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Qualification / Role"
+                                                        value={member.qualification ?? ''}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], qualification: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <div className="flex items-center gap-2">
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Phone"
+                                                            value={member.phone ?? ''}
+                                                            onChange={(e) => {
+                                                                const next = [...instForm.governing_body];
+                                                                next[idx] = { ...next[idx], phone: e.target.value };
+                                                                setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                            }}
+                                                            className={inputClass}
+                                                        />
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                const next = instForm.governing_body.filter((_, i) => i !== idx);
+                                                                setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                            }}
+                                                            aria-label="Remove member"
+                                                            className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-900 dark:text-rose-400"
+                                                        >
+                                                            <AppIcon name="trash" className="h-4 w-4" />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            </div>
+                        </section>
+
                         {/* Brand Identity & Institutional Logo */}
                         <section className={sectionClass}>
                             <h2 className={sectionTitleClass}>{t('settings.brand_section', {}, 'Portal Brand & Institutional Logo')}</h2>
@@ -858,6 +1584,217 @@ export default function AdminSettings({ groups = [], sidebar, school, commSettin
                                     <p className="text-xs text-slate-500 dark:text-slate-400">
                                         Recommended: PNG, JPG, or WebP (square 300x300 px, transparent background). Max size 2 MB.
                                     </p>
+                                </div>
+                            </div>
+                        </section>
+
+                        {/* Chairman & Governing Body */}
+                        <section className={sectionClass}>
+                            <h2 className={sectionTitleClass}>Chairman &amp; Governing Body</h2>
+                            <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                                Chairman&apos;s message and dynamic Governing Body members displayed on the public school website.
+                            </p>
+
+                            <div className="mt-5 grid gap-5 sm:grid-cols-2">
+                                <div>
+                                    <label htmlFor="chairman_name_en" className={labelClass}>
+                                        Chairman Name (English)
+                                    </label>
+                                    <input
+                                        id="chairman_name_en"
+                                        type="text"
+                                        value={instForm.chairman_name_en}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, chairman_name_en: e.target.value }))}
+                                        placeholder="e.g. Prof. Dr. M. Rahman"
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div>
+                                    <label htmlFor="chairman_name_bn" className={labelClass}>
+                                        Chairman Name (Bangla)
+                                    </label>
+                                    <input
+                                        id="chairman_name_bn"
+                                        type="text"
+                                        value={instForm.chairman_name_bn}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, chairman_name_bn: e.target.value }))}
+                                        placeholder="e.g. প্রফেসর ড. এম. রহমান"
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label className={labelClass}>Chairman Photo</label>
+                                    <div className="mt-2 flex flex-col gap-4 sm:flex-row sm:items-center">
+                                        <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950">
+                                            {chairmanPhotoPreview ? (
+                                                <img
+                                                    src={chairmanPhotoPreview}
+                                                    alt="New chairman photo preview"
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            ) : school?.chairman_photo_url && !instForm.remove_chairman_photo ? (
+                                                <img
+                                                    key={school.chairman_photo_url}
+                                                    src={school.chairman_photo_url}
+                                                    alt="Current chairman photo"
+                                                    className="h-full w-full object-cover"
+                                                />
+                                            ) : (
+                                                <AppIcon name="user" className="h-8 w-8 text-slate-300 dark:text-slate-600" />
+                                            )}
+                                        </div>
+                                        <div className="flex-1 space-y-2">
+                                            <input
+                                                type="file"
+                                                accept="image/png,image/jpeg,image/webp"
+                                                onChange={handleChairmanPhotoChange}
+                                                className="block w-full text-xs text-slate-500 file:mr-3 file:rounded-md file:border-0 file:bg-accent-50 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-accent-700 hover:file:bg-accent-100 dark:file:bg-slate-800 dark:file:text-slate-200"
+                                            />
+                                            {school?.chairman_photo_url && (
+                                                <label className="flex items-center gap-2 text-xs font-medium text-rose-600 dark:text-rose-400">
+                                                    <input
+                                                        type="checkbox"
+                                                        checked={instForm.remove_chairman_photo}
+                                                        onChange={(e) => {
+                                                            setInstForm((prev) => ({ ...prev, remove_chairman_photo: e.target.checked }));
+                                                            if (e.target.checked) {
+                                                                setChairmanPhotoPreview(null);
+                                                                setChairmanPhotoFile(null);
+                                                            }
+                                                        }}
+                                                        className="h-4 w-4 rounded border-slate-300 text-rose-600 focus:ring-rose-500 dark:border-slate-700"
+                                                    />
+                                                    Remove chairman photo
+                                                </label>
+                                            )}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div className="sm:col-span-2">
+                                    <label htmlFor="chairman_speech" className={labelClass}>
+                                        Chairman&apos;s Message
+                                    </label>
+                                    <textarea
+                                        id="chairman_speech"
+                                        rows={3}
+                                        value={instForm.chairman_speech}
+                                        onChange={(e) => setInstForm((prev) => ({ ...prev, chairman_speech: e.target.value }))}
+                                        className={inputClass}
+                                    />
+                                </div>
+
+                                <div className="sm:col-span-2 border-t border-slate-200 pt-5 dark:border-slate-800">
+                                    <div className="flex items-center justify-between gap-3">
+                                        <div>
+                                            <h3 className="text-sm font-semibold text-slate-800 dark:text-slate-100">
+                                                Governing Body Members
+                                            </h3>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                                                Add or update members of the school managing committee.
+                                            </p>
+                                        </div>
+                                        <button
+                                            type="button"
+                                            onClick={() =>
+                                                setInstForm((prev) => ({
+                                                    ...prev,
+                                                    governing_body: [
+                                                        ...prev.governing_body,
+                                                        { name_en: '', name_bn: '', designation: '', qualification: '', phone: '' },
+                                                    ],
+                                                }))
+                                            }
+                                            className="inline-flex items-center gap-1.5 rounded-md bg-accent-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-accent-700"
+                                        >
+                                            <AppIcon name="plus" className="h-3.5 w-3.5" />
+                                            Add Member
+                                        </button>
+                                    </div>
+
+                                    {instForm.governing_body.length > 0 && (
+                                        <div className="mt-4 space-y-3">
+                                            {instForm.governing_body.map((member, idx) => (
+                                                <div
+                                                    key={idx}
+                                                    className="grid gap-3 rounded-lg border border-slate-200 bg-slate-50/70 p-3 sm:grid-cols-5 dark:border-slate-700 dark:bg-slate-950/40"
+                                                >
+                                                    <input
+                                                        type="text"
+                                                        required
+                                                        placeholder="Name (English)*"
+                                                        value={member.name_en}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], name_en: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Name (Bangla)"
+                                                        value={member.name_bn ?? ''}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], name_bn: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        required
+                                                        placeholder="Designation*"
+                                                        value={member.designation}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], designation: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <input
+                                                        type="text"
+                                                        placeholder="Qualification / Role"
+                                                        value={member.qualification ?? ''}
+                                                        onChange={(e) => {
+                                                            const next = [...instForm.governing_body];
+                                                            next[idx] = { ...next[idx], qualification: e.target.value };
+                                                            setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                        }}
+                                                        className={inputClass}
+                                                    />
+                                                    <div className="flex items-center gap-2">
+                                                        <input
+                                                            type="text"
+                                                            placeholder="Phone"
+                                                            value={member.phone ?? ''}
+                                                            onChange={(e) => {
+                                                                const next = [...instForm.governing_body];
+                                                                next[idx] = { ...next[idx], phone: e.target.value };
+                                                                setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                            }}
+                                                            className={inputClass}
+                                                        />
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => {
+                                                                const next = instForm.governing_body.filter((_, i) => i !== idx);
+                                                                setInstForm((prev) => ({ ...prev, governing_body: next }));
+                                                            }}
+                                                            aria-label="Remove member"
+                                                            className="mt-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-rose-200 text-rose-600 hover:bg-rose-50 dark:border-rose-900 dark:text-rose-400"
+                                                        >
+                                                            <AppIcon name="trash" className="h-4 w-4" />
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         </section>

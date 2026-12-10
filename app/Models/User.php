@@ -39,6 +39,7 @@ class User extends Authenticatable
             UserRole::STUDENT => route('student.dashboard'),
             UserRole::STAFF => route('staff.dashboard'),
             UserRole::PARENT => route('parent.dashboard'),
+            UserRole::GOVERNING_BODY => route('governing-body.dashboard'),
             default => route('login'),
         };
     }

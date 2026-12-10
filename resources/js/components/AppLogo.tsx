@@ -70,18 +70,18 @@ export function DefaultLogoEmblem({
         >
             <defs>
                 <linearGradient id={shell} x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#2A343D" />
-                    <stop offset="55%" stopColor="#171D22" />
-                    <stop offset="100%" stopColor="#0B0F12" />
+                    <stop offset="0%" stopColor="#006a4e" />
+                    <stop offset="55%" stopColor="#0d3b2e" />
+                    <stop offset="100%" stopColor="#091f17" />
                 </linearGradient>
                 <linearGradient id={accent} x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stopColor="#C3DDF2" />
-                    <stop offset="45%" stopColor="#6FA3CC" />
-                    <stop offset="100%" stopColor="#3D6E9B" />
+                    <stop offset="0%" stopColor="#fde68a" />
+                    <stop offset="45%" stopColor="#f59e0b" />
+                    <stop offset="100%" stopColor="#d97706" />
                 </linearGradient>
                 <linearGradient id={paper} x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#F6FAFD" />
-                    <stop offset="100%" stopColor="#DCE8F1" />
+                    <stop offset="0%" stopColor="#fbf9f4" />
+                    <stop offset="100%" stopColor="#d1fae5" />
                 </linearGradient>
             </defs>
 
@@ -105,7 +105,7 @@ export function DefaultLogoEmblem({
                 height="458"
                 rx="93"
                 fill="none"
-                stroke="#6FA3CC"
+                stroke="#6ee7b7"
                 strokeOpacity="0.2"
                 strokeWidth="1.5"
             />
@@ -113,7 +113,7 @@ export function DefaultLogoEmblem({
             {/* Shield */}
             <path
                 d="M256 74 L404 130 V258 C404 344 338 404 256 434 C174 404 108 344 108 258 V130 Z"
-                fill="#171D22"
+                fill="#0d291f"
                 stroke={`url(#${accent})`}
                 strokeWidth="7"
                 strokeLinejoin="round"
@@ -121,7 +121,7 @@ export function DefaultLogoEmblem({
             <path
                 d="M256 93 L387 142 V258 C387 333 330 387 256 415 C182 387 125 333 125 258 V142 Z"
                 fill="none"
-                stroke="#6FA3CC"
+                stroke="#6ee7b7"
                 strokeOpacity="0.32"
                 strokeWidth="2"
             />
@@ -144,7 +144,7 @@ export function DefaultLogoEmblem({
                 cy="236"
                 r="53"
                 fill="none"
-                stroke="#D9EBF8"
+                stroke="#fef3c7"
                 strokeOpacity="0.45"
                 strokeWidth="2"
             />
@@ -201,7 +201,7 @@ export function DefaultLogoEmblem({
 
 export default function AppLogo({
     src,
-    name = 'Pathshala SMS',
+    name = 'Pathsala SMS',
     size = 'md',
     withText = false,
     subtitle,

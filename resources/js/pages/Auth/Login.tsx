@@ -12,6 +12,8 @@ interface PublicSchool {
     brand_name_en?: string | null;
     brand_name_bn?: string | null;
     eiin_number?: string | number | null;
+    board_affiliation?: string | null;
+    established_year?: string | number | null;
     logo_url?: string | null;
     phone?: string | null;
     email?: string | null;
@@ -57,6 +59,12 @@ const demoAccounts = [
         phone: '01711000004',
         password: 'password',
         dot: 'bg-slate-400',
+    },
+    {
+        roleKey: 'roles.governing_body',
+        phone: '01711000006',
+        password: 'password',
+        dot: 'bg-amber-500',
     },
 ];
 
@@ -133,7 +141,7 @@ export default function Login() {
             <Head title={`${t('nav.login')} — ${brandName}`} />
 
             {/* Left Institutional Wing (Desktop) */}
-            <aside className="relative hidden flex-col justify-between overflow-hidden bg-[#14181C] p-10 text-white lg:col-span-6 lg:flex xl:px-16 xl:py-14 2xl:px-20">
+            <aside className="relative hidden flex-col justify-between overflow-hidden bg-[#0d1b15] p-10 text-white lg:col-span-6 lg:flex xl:px-16 xl:py-14 2xl:px-20">
                 {/* Embossed Seal Watermark (Solid vector strokes, no grid or gradient) */}
                 <svg
                     aria-hidden="true"
@@ -195,36 +203,48 @@ export default function Login() {
                             src={school.logo_url}
                             name={brandName}
                             size="lg"
-                            className="shrink-0 ring-2 ring-[#7fb0d4]/40"
+                            className="shrink-0 ring-2 ring-emerald-400/40"
                         />
                         <div
                             className="h-7 w-px bg-white/15"
                             aria-hidden="true"
                         />
-                        <span className="text-xs font-medium tracking-wide text-slate-300/80">
+                        <span className="text-xs font-medium tracking-wide text-emerald-100/80">
                             {t('auth.academic_portal')}
                         </span>
                     </div>
 
-                    {school.eiin_number && (
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-[#7fb0d4]/30 bg-[#7fb0d4]/10 px-3 py-1 text-xs font-medium text-[#a9cde8] tabular-nums">
-                            <span className="h-1.5 w-1.5 rounded-full bg-[#7fb0d4]" />
-                            EIIN {school.eiin_number}
-                        </span>
-                    )}
+                    <div className="flex flex-wrap items-center gap-2">
+                        {school.board_affiliation && (
+                            <span className="inline-flex items-center rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-medium text-white/90">
+                                {school.board_affiliation}
+                            </span>
+                        )}
+                        {school.eiin_number && (
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-xs font-medium text-emerald-200 tabular-nums">
+                                <span className="h-1.5 w-1.5 rounded-full bg-amber-400" />
+                                EIIN {school.eiin_number}
+                            </span>
+                        )}
+                    </div>
                 </div>
 
                 {/* Editorial Display Title & Hairline Ledger */}
                 <div className="relative z-10 my-auto py-8">
                     <h2 className="font-serif text-4xl leading-[1.08] font-normal tracking-tight text-white xl:text-[44px]">
-                        {brandName}
+                        {schoolName}
                     </h2>
+                    {school.established_year && (
+                        <p className="mt-2 text-xs font-medium tracking-wider text-amber-300/90 uppercase tabular-nums">
+                            Est. {school.established_year}
+                        </p>
+                    )}
                     <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-300/80">
                         {t('auth.sign_in_subtitle', { school: schoolName })}
                     </p>
 
                     {heroTagline && (
-                        <p className="mt-3 max-w-md font-serif text-base leading-snug text-[#a9cde8]/90 italic">
+                        <p className="mt-3 max-w-md font-serif text-base leading-snug text-emerald-200/90 italic">
                             {heroTagline}
                         </p>
                     )}
@@ -258,7 +278,7 @@ export default function Login() {
                         <span className="inline-flex items-center gap-1.5 tabular-nums">
                             <AppIcon
                                 name="phone"
-                                className="h-3.5 w-3.5 text-[#7fb0d4]"
+                                className="h-3.5 w-3.5 text-emerald-400"
                             />
                             <span>{school.phone}</span>
                         </span>
@@ -267,7 +287,7 @@ export default function Login() {
                         <span className="inline-flex items-center gap-1.5">
                             <AppIcon
                                 name="mail"
-                                className="h-3.5 w-3.5 text-[#7fb0d4]"
+                                className="h-3.5 w-3.5 text-emerald-400"
                             />
                             <span>{school.email}</span>
                         </span>
@@ -276,7 +296,7 @@ export default function Login() {
                         <span className="inline-flex items-center gap-1.5">
                             <AppIcon
                                 name="clock"
-                                className="h-3.5 w-3.5 text-[#7fb0d4]"
+                                className="h-3.5 w-3.5 text-emerald-400"
                             />
                             <span>{school.office_hours}</span>
                         </span>
@@ -285,7 +305,7 @@ export default function Login() {
                         <span className="inline-flex items-center gap-1.5">
                             <AppIcon
                                 name="home"
-                                className="h-3.5 w-3.5 text-[#7fb0d4]"
+                                className="h-3.5 w-3.5 text-emerald-400"
                             />
                             <span>{school.address}</span>
                         </span>
@@ -299,7 +319,7 @@ export default function Login() {
                         >
                             <AppIcon
                                 name="globe"
-                                className="h-3.5 w-3.5 text-[#7fb0d4]"
+                                className="h-3.5 w-3.5 text-emerald-400"
                             />
                             <span>{school.website}</span>
                         </a>
@@ -403,7 +423,7 @@ export default function Login() {
                                         className={`block h-12 w-full rounded-xl border bg-slate-50/50 pr-4 pl-10 text-sm tabular-nums transition focus:bg-white focus:ring-2 focus:outline-none dark:bg-slate-900/70 dark:text-slate-100 dark:focus:bg-slate-900 ${
                                             errors.phone
                                                 ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200 dark:border-rose-700'
-                                                : 'border-slate-300 focus:border-[#2b5c8a] focus:ring-[#2b5c8a]/15 dark:border-slate-700 dark:focus:border-sky-500 dark:focus:ring-sky-500/20'
+                                                : 'border-slate-300 focus:border-[#006a4e] focus:ring-[#006a4e]/15 dark:border-slate-700 dark:focus:border-emerald-500 dark:focus:ring-emerald-500/20'
                                         }`}
                                     />
                                 </div>
@@ -444,7 +464,7 @@ export default function Login() {
                                         className={`block h-12 w-full rounded-xl border bg-slate-50/50 pr-11 pl-10 text-sm transition focus:bg-white focus:ring-2 focus:outline-none dark:bg-slate-900/70 dark:text-slate-100 dark:focus:bg-slate-900 ${
                                             errors.password
                                                 ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-200 dark:border-rose-700'
-                                                : 'border-slate-300 focus:border-[#2b5c8a] focus:ring-[#2b5c8a]/15 dark:border-slate-700 dark:focus:border-sky-500 dark:focus:ring-sky-500/20'
+                                                : 'border-slate-300 focus:border-[#006a4e] focus:ring-[#006a4e]/15 dark:border-slate-700 dark:focus:border-emerald-500 dark:focus:ring-emerald-500/20'
                                         }`}
                                     />
                                     <button
@@ -487,7 +507,7 @@ export default function Login() {
                                                 e.target.checked,
                                             )
                                         }
-                                        className="h-4 w-4 rounded border-slate-300 text-[#2b5c8a] focus:ring-[#2b5c8a]/25 dark:border-slate-700 dark:bg-slate-900 dark:text-sky-500"
+                                        className="h-4 w-4 rounded border-slate-300 text-[#006a4e] focus:ring-[#006a4e]/25 dark:border-slate-700 dark:bg-slate-900 dark:text-emerald-500"
                                     />
                                     <span className="text-sm text-slate-600 dark:text-slate-400">
                                         {t('auth.remember')}
@@ -498,7 +518,7 @@ export default function Login() {
                             <button
                                 type="submit"
                                 disabled={processing}
-                                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#2b5c8a] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#34699a] focus:ring-2 focus:ring-[#2b5c8a]/30 focus:ring-offset-2 focus:outline-none active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#2b5c8a] dark:hover:bg-[#34699a] dark:focus:ring-sky-500/40 dark:focus:ring-offset-slate-950"
+                                className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#006a4e] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0f8a68] focus:ring-2 focus:ring-[#006a4e]/30 focus:ring-offset-2 focus:outline-none active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#006a4e] dark:hover:bg-[#0f8a68] dark:focus:ring-emerald-500/40 dark:focus:ring-offset-slate-950"
                             >
                                 {processing && (
                                     <AppIcon
@@ -556,7 +576,7 @@ export default function Login() {
                                                 }
                                                 className={`flex flex-col items-start rounded-xl border px-3 py-2 text-left transition ${
                                                     isSelected
-                                                        ? 'border-[#2b5c8a] bg-slate-100/90 dark:border-sky-500 dark:bg-sky-950/40'
+                                                        ? 'border-[#006a4e] bg-emerald-50/70 dark:border-emerald-500 dark:bg-emerald-950/40'
                                                         : 'border-slate-200 bg-slate-50/70 hover:border-slate-300 hover:bg-slate-100/70 dark:border-slate-800 dark:bg-slate-900/60 dark:hover:border-slate-700'
                                                 }`}
                                             >

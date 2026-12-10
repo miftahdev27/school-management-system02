@@ -27,8 +27,8 @@
             <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
         @endif
         <link rel="manifest" href="/site.webmanifest">
-        <meta name="theme-color" content="#E8EDF2" media="(prefers-color-scheme: light)">
-        <meta name="theme-color" content="#12161A" media="(prefers-color-scheme: dark)">
+        <meta name="theme-color" content="#006a4e" media="(prefers-color-scheme: light)">
+        <meta name="theme-color" content="#0d1b15" media="(prefers-color-scheme: dark)">
 
         <script>
             (function () {

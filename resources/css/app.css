@@ -14,59 +14,63 @@
         'Instrument Serif', 'Noto Serif Bengali', Georgia, Cambria,
         'Times New Roman', Times, serif;
 
-    --color-accent-50: oklch(0.97 0.014 280);
-    --color-accent-100: oklch(0.93 0.034 280);
-    --color-accent-200: oklch(0.87 0.064 280);
-    --color-accent-300: oklch(0.78 0.108 280);
-    --color-accent-400: oklch(0.68 0.158 280);
-    --color-accent-500: oklch(0.58 0.196 280);
-    --color-accent-600: oklch(0.5 0.214 280);
-    --color-accent-700: oklch(0.42 0.196 280);
-    --color-accent-800: oklch(0.34 0.162 280);
-    --color-accent-900: oklch(0.26 0.118 280);
-    --color-accent-950: oklch(0.18 0.082 280);
+    --color-accent-50: oklch(0.97 0.015 162);
+    --color-accent-100: oklch(0.93 0.036 162);
+    --color-accent-200: oklch(0.87 0.068 162);
+    --color-accent-300: oklch(0.78 0.112 162);
+    --color-accent-400: oklch(0.68 0.148 162);
+    --color-accent-500: oklch(0.56 0.155 162);
+    --color-accent-600: oklch(0.47 0.14 162);
+    --color-accent-700: oklch(0.39 0.118 162);
+    --color-accent-800: oklch(0.32 0.095 162);
+    --color-accent-900: oklch(0.25 0.072 162);
+    --color-accent-950: oklch(0.18 0.05 162);
 }
 
 /* Landing page theme tokens — a cool paper, ink and steel-blue palette.
    Everything on the public landing page reads from these so light and dark
    stay in step, and the landing can be retuned without touching markup. */
 :root {
-    --lp-paper: #e8edf2;
-    --lp-paper-soft: #f4f7fa;
-    --lp-paper-deep: #dbe2e9;
-    --lp-ink: #1d2227;
-    --lp-ink-soft: #2b3138;
-    --lp-accent: #2b5c8a;
-    --lp-accent-soft: #4d81ae;
-    --lp-line: rgb(29 34 39 / 0.15);
-    --lp-muted: rgb(29 34 39 / 0.68);
-    --lp-faint: rgb(29 34 39 / 0.64);
-    --lp-card: #20262c;
-    --lp-card-ink: #f1f4f6;
-    --lp-accent-tint: rgb(43 92 138 / 0.08);
-    --lp-accent-tint-strong: rgb(43 92 138 / 0.16);
-    --lp-night: #14181c;
-    --lp-night-soft: #1f252b;
-    --lp-night-ink: #f0f3f5;
-    --lp-glow: rgb(66 106 146 / 0.16);
+    --lp-paper: #f7f4ec;
+    --lp-paper-soft: #fdfcf8;
+    --lp-paper-deep: #ece6d8;
+    --lp-ink: #14221c;
+    --lp-ink-soft: #1f332a;
+    --lp-accent: #006a4e;
+    --lp-accent-soft: #0f8a68;
+    --lp-crimson: #c8102e;
+    --lp-gold: #c98a1c;
+    --lp-line: rgb(20 34 28 / 0.14);
+    --lp-muted: rgb(20 34 28 / 0.7);
+    --lp-faint: rgb(20 34 28 / 0.56);
+    --lp-card: #12231c;
+    --lp-card-ink: #f5f3ec;
+    --lp-accent-tint: rgb(0 106 78 / 0.08);
+    --lp-accent-tint-strong: rgb(0 106 78 / 0.16);
+    --lp-night: #0d1b15;
+    --lp-night-soft: #152820;
+    --lp-night-ink: #f5f3ec;
+    --lp-glow: rgb(0 106 78 / 0.16);
 }
 
 .dark {
-    --lp-paper: #12161a;
-    --lp-paper-soft: #171c21;
-    --lp-paper-deep: #20262c;
-    --lp-ink: #eef2f5;
+    --lp-paper: #0c1410;
+    --lp-paper-soft: #121d17;
+    --lp-paper-deep: #182720;
+    --lp-ink: #f1efe8;
     --lp-ink-soft: #ffffff;
-    --lp-accent: #96c4e4;
-    --lp-accent-soft: #b9d8ef;
-    --lp-line: rgb(238 242 245 / 0.14);
-    --lp-muted: rgb(238 242 245 / 0.66);
-    --lp-faint: rgb(238 242 245 / 0.52);
-    --lp-card: #191f25;
-    --lp-card-ink: #eef2f5;
-    --lp-accent-tint: rgb(150 196 228 / 0.13);
-    --lp-accent-tint-strong: rgb(150 196 228 / 0.22);
-    --lp-glow: rgb(92 132 172 / 0.2);
+    --lp-accent: #34d399;
+    --lp-accent-soft: #6ee7b7;
+    --lp-crimson: #f87171;
+    --lp-gold: #fbbf24;
+    --lp-line: rgb(241 239 232 / 0.14);
+    --lp-muted: rgb(241 239 232 / 0.72);
+    --lp-faint: rgb(241 239 232 / 0.54);
+    --lp-card: #14221b;
+    --lp-card-ink: #f1efe8;
+    --lp-accent-tint: rgb(52 211 153 / 0.12);
+    --lp-accent-tint-strong: rgb(52 211 153 / 0.22);
+    --lp-glow: rgb(52 211 153 / 0.18);
 }
 
 html,
@@ -91,6 +95,32 @@ html[lang='bn'] .landing-display {
 
 html[lang='bn'] .landing-display-italic {
     font-style: normal;
+}
+
+@keyframes lp-marquee-scroll {
+    0% {
+        transform: translateX(0%);
+    }
+    100% {
+        transform: translateX(-50%);
+    }
+}
+
+.lp-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: lp-marquee-scroll 38s linear infinite;
+}
+
+.lp-marquee-group:hover .lp-marquee-track,
+.lp-marquee-group:focus-within .lp-marquee-track {
+    animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .lp-marquee-track {
+        animation: none;
+    }
 }
 
 /* One-line UI text:

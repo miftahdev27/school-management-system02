@@ -44,6 +44,7 @@ class DashboardController extends Controller
             UserRole::STUDENT => $this->studentData($user),
             UserRole::STAFF => $this->staffData($user),
             UserRole::PARENT => $this->parentData($user),
+            UserRole::GOVERNING_BODY => $this->governingBodyData($user),
         };
 
         return Inertia::render('Dashboard', $data);
@@ -393,6 +394,41 @@ class DashboardController extends Controller
     /**
      * @return array<string, mixed>
      */
+    protected function governingBodyData(User $user): array
+    {
+        $attendanceSummary = $this->getAttendanceSummary();
+
+        return [
+            'role' => 'governing_body',
+            'title' => 'Governing body oversight',
+            'subtitle' => 'Monitor school enrollment, faculty strength, attendance, and institutional notices.',
+            'stats' => [
+                ['label' => 'Active students', 'value' => Student::where('is_active', true)->count(), 'icon' => 'graduation-cap', 'tone' => 'accent'],
+                ['label' => 'Active teachers', 'value' => Teacher::where('is_active', true)->count(), 'icon' => 'briefcase', 'tone' => 'success'],
+                ['label' => 'Attendance today', 'value' => $attendanceSummary['marked_today'] > 0 ? $attendanceSummary['present'].' present' : 'Pending', 'icon' => 'check'],
+                ['label' => 'Published notices', 'value' => Post::query()->ofType(PostType::NOTICE)->published()->count(), 'icon' => 'bell', 'tone' => 'warning', 'href' => '/notices'],
+            ],
+            'cards' => [
+                [
+                    'title' => 'Institutional summary',
+                    'items' => [
+                        ['label' => 'Classes & sections', 'value' => ClassesAndSection::count()],
+                        ['label' => 'Academic session', 'value' => $this->getSchoolInfo()['session']],
+                    ],
+                ],
+            ],
+            'sidebar' => $this->roleSidebar('governing_body'),
+            'notificationCount' => 0,
+            'attendanceSummary' => $attendanceSummary,
+            'upcomingExams' => $this->getUpcomingExams(),
+            'recentNotices' => $this->getRecentNotices(),
+            'schoolInfo' => $this->getSchoolInfo(),
+        ];
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
     protected function parentData(User $user): array
     {
         $children = $user->children()->with(['class', 'institution'])->get();
@@ -691,6 +727,16 @@ class DashboardController extends Controller
             ];
         }
 
+        if ($role === 'governing_body') {
+            $groups[] = [
+                'title' => __('ui.roles.governing_body'),
+                'items' => [
+                    ['label' => __('ui.sidebar.notice_board'), 'href' => '/notices', 'match' => 'notices', 'icon' => 'megaphone'],
+                    ['label' => __('ui.sidebar.syllabus'), 'href' => '/syllabus', 'match' => 'syllabus', 'icon' => 'book-open'],
+                ],
+            ];
+        }
+
         if ($role === 'parent') {
             $groups[] = [
                 'title' => __('ui.sidebar.children'),
@@ -722,6 +768,11 @@ class DashboardController extends Controller
 
         if ($role === 'admin') {
             $communicationItems[] = ['label' => __('ui.sidebar.manage_notices'), 'href' => '/admin/posts/notice', 'match' => 'admin/posts/notice', 'icon' => 'pencil'];
+            $communicationItems[] = ['label' => __('ui.sidebar.manage_events'), 'href' => '/admin/posts/event', 'match' => 'admin/posts/event', 'icon' => 'calendar'];
+            $communicationItems[] = ['label' => __('ui.sidebar.manage_achievements'), 'href' => '/admin/posts/achievement', 'match' => 'admin/posts/achievement', 'icon' => 'award'];
+            $communicationItems[] = ['label' => __('ui.sidebar.manage_gallery'), 'href' => '/admin/posts/gallery', 'match' => 'admin/posts/gallery', 'icon' => 'sparkles'];
+            $communicationItems[] = ['label' => __('ui.sidebar.manage_activities'), 'href' => '/admin/posts/activity', 'match' => 'admin/posts/activity', 'icon' => 'activity'];
+            $communicationItems[] = ['label' => __('ui.sidebar.manage_blog'), 'href' => '/admin/posts/blog', 'match' => 'admin/posts/blog', 'icon' => 'file-text'];
         }
 
         return [

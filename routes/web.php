@@ -358,6 +358,10 @@ Route::middleware('auth')->group(function (): void {
         Route::get('/parent/leaves', [LeaveRequestController::class, 'portalIndex'])->name('parent.leaves.index');
         Route::post('/parent/leaves', [LeaveRequestController::class, 'store'])->name('parent.leaves.store');
     });
+
+    Route::middleware('role:governing_body')->group(function (): void {
+        Route::get('/governing-body/dashboard', [DashboardController::class, 'show'])->name('governing-body.dashboard');
+    });
 });
 
 Route::any('/iclock/cdata', [AttendanceController::class, 'admsWebhook'])->name('attendance.zkteco.adms');

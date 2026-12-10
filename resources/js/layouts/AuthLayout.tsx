@@ -13,7 +13,7 @@ interface AuthLayoutProps {
 }
 
 export default function AuthLayout({
-    brand = 'Pathshala SMS',
+    brand = 'Pathsala SMS',
     brandLogo = '',
     title = '',
     subtitle = '',

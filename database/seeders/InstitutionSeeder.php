@@ -10,9 +10,9 @@ class InstitutionSeeder extends Seeder
     public function run(): void
     {
         $attributes = [
-            'name_en' => 'Dhaka Government Muslim High School',
-            'name_bn' => 'ঢাকা সরকারি মুসলিম উচ্চ বিদ্যালয়',
-            'brand_name_en' => 'Pathshala SMS',
+            'name_en' => 'Pathsala SMS',
+            'name_bn' => 'পাঠশালা এসএমএস',
+            'brand_name_en' => 'Pathsala SMS',
             'brand_name_bn' => 'পাঠশালা এসএমএস',
             'board_affiliation' => 'Dhaka',
             'mpo_status' => true,

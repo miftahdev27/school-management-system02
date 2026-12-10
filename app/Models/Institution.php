@@ -23,6 +23,7 @@ class Institution extends Model
         'home_ctas' => 'array',
         'home_sections' => 'array',
         'facility_items' => 'array',
+        'governing_body' => 'array',
     ];
 
     public function classesAndSections(): HasMany
@@ -70,6 +71,19 @@ class Institution extends Model
         }
 
         return '/storage/'.ltrim($this->logo_path, '/');
+    }
+
+    public function chairmanPhotoUrl(): ?string
+    {
+        if (! $this->chairman_photo_path) {
+            return null;
+        }
+
+        if (str_starts_with($this->chairman_photo_path, 'http://') || str_starts_with($this->chairman_photo_path, 'https://') || str_starts_with($this->chairman_photo_path, '/')) {
+            return $this->chairman_photo_path;
+        }
+
+        return '/storage/'.ltrim($this->chairman_photo_path, '/');
     }
 
     public function headmasterPhotoUrl(): ?string
@@ -255,9 +269,18 @@ class Institution extends Model
             'headmaster_name_bn' => $this->headmaster_name_bn,
             'headmaster_photo_url' => $this->headmasterPhotoUrl(),
             'headmaster_speech' => $this->headmaster_speech,
+            'chairman_name_en' => $this->chairman_name_en,
+            'chairman_name_bn' => $this->chairman_name_bn,
+            'chairman_photo_url' => $this->chairmanPhotoUrl(),
+            'chairman_speech' => $this->chairman_speech,
+            'governing_body' => $this->governing_body ?? [],
             'hero_tagline' => $this->hero_tagline,
             'about_en' => $this->about_en,
             'about_bn' => $this->about_bn,
+            'vision_en' => $this->vision_en,
+            'vision_bn' => $this->vision_bn,
+            'mission_en' => $this->mission_en,
+            'mission_bn' => $this->mission_bn,
             'office_hours' => $this->office_hours,
             'contact_intro' => $this->contact_intro,
             'footer_tagline' => $this->footer_tagline,

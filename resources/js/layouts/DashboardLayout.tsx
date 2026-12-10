@@ -40,7 +40,7 @@ const defaultSidebar: SidebarConfig = [
 ];
 
 export default function DashboardLayout({
-    brand = 'Pathshala SMS',
+    brand = 'Pathsala SMS',
     brandLogo = '',
     notificationCount = 0,
     children,

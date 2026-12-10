@@ -25,7 +25,7 @@ const dashboardByRole: Record<string, string> = {
 };
 
 export default function AppLayout({
-    brand = 'Pathshala SMS',
+    brand = 'Pathsala SMS',
     brandLogo = '',
     sticky = false,
     bordered = true,
